@@ -1,0 +1,452 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AuthApiResponse {
+  data: JSON
+  error: JSON
+  message: String!
+  status: String!
+  statusCode: Int
+}
+
+type BaseResponse {
+  code: Float!
+  data: JSONObject
+  message: String!
+  type: String!
+}
+
+input CreateBulkFacilityServiceInput {
+  facility_id: ID!
+  service_ids: [ID!]!
+}
+
+input CreateFacilityServiceInput {
+  facility_id: ID!
+  isActive: Boolean
+  service_id: ID!
+}
+
+input CreateFacilityTypeInput {
+  description: String
+  isActive: Boolean
+  name: String!
+}
+
+input CreateMappingInput {
+  facilityType: String!
+  services: [String!]!
+}
+
+type CreateMappingResponse {
+  data: [MappingResult!]
+  error: String
+  message: String!
+  status: String!
+  statusCode: Float
+}
+
+input CreateRoleInput {
+  description: String
+  roleName: String!
+}
+
+input CreateScenarioVersionInput {
+  facilities: [String!]
+  name: ID!
+  questionnaire: JSON!
+  services: [String!]
+}
+
+input CreateServiceLineInput {
+  description: String
+  isActive: Boolean
+  name: String!
+}
+
+input CreateUserInput {
+  email: String!
+  fullName: String!
+  phoneNumber: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type FacilityEmbedded {
+  facility_id: String!
+  services: [String!]!
+}
+
+type FacilityType {
+  createdAt: DateTime!
+  description: String
+  isActive: Boolean!
+  name: String!
+  updatedAt: DateTime!
+}
+
+type FacilityTypeData {
+  createdAt: DateTime!
+  description: String
+  isActive: Boolean!
+  name: String!
+  updatedAt: DateTime!
+}
+
+type FacilityTypeResponse {
+  _id: ID!
+  createdAt: DateTime!
+  description: String
+  id: ID!
+  isActive: Boolean!
+  name: String!
+  updatedAt: DateTime!
+}
+
+type FacilityTypesResponse {
+  data: [FacilityTypeData!]
+  error: JSON
+  message: String!
+  status: String!
+  statusCode: Int
+}
+
+type FindAllScenarioVersionsResponse {
+  pagination: ScenarioVersionPaginationMeta!
+  scenarioVersions: [ScenarioVersion!]!
+}
+
+type FindAllScenariosResponse {
+  pagination: ScenarioPaginationMeta!
+  scenarios: [Scenario!]!
+}
+
+input ForgotPasswordInput {
+  email: String!
+}
+
+input GetServiceLinesByFacilityTypeInput {
+  facilityTypeId: ID!
+}
+
+type GetServiceLinesByFacilityTypeResponse {
+  data: [ServiceLineByFacilityResponse!]
+  error: String
+  message: String!
+  status: String!
+  statusCode: Float
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON
+
+"""
+The `JSONObject` scalar type represents JSON objects as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSONObject
+
+type MappingResult {
+  facilityTypeId: ID!
+  facilityTypeName: String!
+  serviceLineId: ID!
+  serviceLineName: String!
+}
+
+input ModuleInput {
+  name: String!
+  permissions: PermissionsInput!
+  slug: String
+}
+
+type Mutation {
+  UpdateUserStatus(input: UserStatusInput!): AuthApiResponse!
+  adminSignIn(input: SignInInput!): AuthApiResponse!
+  admincreateUser(input: CreateUserInput!): AuthApiResponse!
+  admindeleteUser(userId: String!): AuthApiResponse!
+  adminforgotPassword(input: ForgotPasswordInput!): AuthApiResponse!
+  adminlogout: AuthApiResponse!
+  adminresendOtp(input: ResendOtpInput!): AuthApiResponse!
+  adminresetPassword(input: ResetPasswordInput!): AuthApiResponse!
+  adminsetPassword(input: SetPasswordInput!): SignUpApiResponse!
+  adminupdateUser(input: UpdateUserInput!, userId: String!): AuthApiResponse!
+  adminverifyOtp(input: VerifyOtpInput!): SignUpApiResponse!
+  adminverifyOtpForSignIn(input: VerifyOtpInput!): AuthApiResponse!
+  createBulkFacilityServices(input: CreateBulkFacilityServiceInput!): AuthApiResponse!
+  createFacilityService(input: CreateFacilityServiceInput!): AuthApiResponse!
+  createFacilityType(input: CreateFacilityTypeInput!): AuthApiResponse!
+  createMappings(input: CreateMappingInput!): CreateMappingResponse!
+  createRole(input: CreateRoleInput!): AuthApiResponse!
+  createScenario(input: CreateScenarioVersionInput!): BaseResponse!
+  createServiceLine(input: CreateServiceLineInput!): AuthApiResponse!
+  deleteFacilityService(id: ID!): AuthApiResponse!
+  deleteFacilityServicesByFacilityId(facilityId: ID!): AuthApiResponse!
+  deleteFacilityType(id: ID!): AuthApiResponse!
+  deleteRole(roleId: String!): AuthApiResponse!
+  deleteScenario(id: ID!): Boolean!
+  deleteServiceLine(id: ID!): AuthApiResponse!
+  forgotPassword(input: ForgotPasswordInput!): AuthApiResponse!
+  logout: AuthApiResponse!
+  resendOtp(input: ResendOtpInput!): AuthApiResponse!
+  resetPassword(input: ResetPasswordInput!): AuthApiResponse!
+  setPassword(input: SetPasswordInput!): SignUpApiResponse!
+  signIn(input: SignInInput!): AuthApiResponse!
+  signUp(input: SignUpInput!): SignUpApiResponse!
+  updateFacilityService(input: UpdateFacilityServiceInput!): AuthApiResponse!
+  updateFacilityType(input: UpdateFacilityTypeInput!): AuthApiResponse!
+  updateProfile(input: UpdateProfileInput!): AuthApiResponse!
+  updateRole(input: UpdateRoleInput!): AuthApiResponse!
+  updateRoleAndPermissions(input: UpdateRolePermissionsInput!): AuthApiResponse!
+  updateScenario(input: UpdateScenarioVersionWithVersioningInput!): BaseResponse!
+  updateServiceLine(input: UpdateServiceLineInput!): AuthApiResponse!
+  updateTemplate(input: UpdateScenarioInput!): UpdateTemplateResponse!
+  verifyOtp(input: VerifyOtpInput!): SignUpApiResponse!
+  verifyOtpForSignIn(input: VerifyOtpInput!): AuthApiResponse!
+}
+
+input PermissionsInput {
+  create: Boolean! = false
+  delete: Boolean! = false
+  update: Boolean! = false
+  view: Boolean! = false
+}
+
+type Query {
+  admingetUserById(userId: String!): AuthApiResponse!
+  adminlistUsers(limit: Int! = 10, page: Int! = 1): UserListResponse!
+  getAllFacilityServices: AuthApiResponse!
+  getAllFacilityTypes: AuthApiResponse!
+  getAllMappings: CreateMappingResponse!
+  getAllScenarios(filters: JSON, limit: Int = 10, page: Int = 1, search: String, selectedFields: [String!], sort: JSON, sortBy: String, sortOrder: String): FindAllScenarioVersionsResponse!
+  getAllServiceLines: AuthApiResponse!
+  getFacilityService(id: ID!): AuthApiResponse!
+  getFacilityServicesByFacilityId(facilityId: ID!): AuthApiResponse!
+  getFacilityType(id: ID!): AuthApiResponse!
+  getFacilityTypes: FacilityTypesResponse!
+  getProfile: AuthApiResponse!
+  getRole(identifier: String!): AuthApiResponse!
+  getScenario(id: ID!): Scenario!
+  getScenarioById(scenarioId: ID!, version: String): ScenarioVersion
+  getServiceLine(id: ID!): AuthApiResponse!
+  getServiceLines: AuthApiResponse!
+  getServiceLinesByFacilityType(input: GetServiceLinesByFacilityTypeInput!): GetServiceLinesByFacilityTypeResponse!
+  listAllRoles: AuthApiResponse!
+  scenarios(filters: JSON, limit: Int = 10, page: Int = 1, search: String, selectedFields: [String!], sort: JSON, sortBy: String, sortOrder: String): FindAllScenariosResponse!
+}
+
+input ResendOtpInput {
+  email: String!
+}
+
+input ResetPasswordInput {
+  confirmPassword: String!
+  password: String!
+  token: String!
+}
+
+type Scenario {
+  _id: ID!
+  createdAt: DateTime!
+  deletedAt: DateTime
+  facilities: [String!]
+  isDeleted: Boolean!
+  name: String!
+  questionnaire: JSON
+  services: [String!]
+  updatedAt: DateTime!
+}
+
+type ScenarioPaginationMeta {
+  hasNext: Boolean!
+  hasPrev: Boolean!
+  limit: Int!
+  page: Int!
+  total: Int!
+  totalPages: Int!
+}
+
+enum ScenarioStatus {
+  ACTIVE
+  INACTIVE
+}
+
+type ScenarioVersion {
+  _id: ID!
+  createdAt: DateTime!
+  deletedAt: DateTime
+  facilities: [String!]
+  isLatest: Boolean!
+  questionnaire: JSON!
+  scenario: Scenario!
+  services: [String!]
+  status: ScenarioStatus!
+  updatedAt: DateTime!
+  version: String!
+  versions: [String!]
+}
+
+type ScenarioVersionPaginationMeta {
+  hasNext: Boolean!
+  hasPrev: Boolean!
+  limit: Int!
+  page: Int!
+  total: Int!
+  totalPages: Int!
+}
+
+type ServiceLine {
+  createdAt: DateTime!
+  description: String
+  isActive: Boolean!
+  name: String!
+  updatedAt: DateTime!
+}
+
+type ServiceLineByFacilityResponse {
+  _id: ID!
+  createdAt: DateTime!
+  description: String
+  id: ID!
+  isActive: Boolean!
+  name: String!
+  updatedAt: DateTime!
+}
+
+type ServiceLineResponse {
+  _id: ID!
+  createdAt: DateTime!
+  description: String
+  isActive: Boolean!
+  name: String!
+  updatedAt: DateTime!
+}
+
+input SetPasswordInput {
+  confirmPassword: String!
+  email: String!
+  password: String!
+}
+
+input SignInInput {
+  emailOrPhone: String!
+  password: String!
+}
+
+type SignUpApiResponse {
+  data: JSON
+  error: JSON
+  message: String!
+  status: String!
+  statusCode: Int
+}
+
+input SignUpInput {
+  county: String!
+  email: String!
+  facilityName: String!
+  facilityType: String!
+  fullName: String!
+  numberOfLicensedBeds: Float!
+  phoneNumber: String!
+  serviceLines: [String!]
+  state: String!
+}
+
+input UpdateFacilityServiceInput {
+  facility_id: ID
+  id: ID!
+  isActive: Boolean
+  service_id: ID
+}
+
+input UpdateFacilityTypeInput {
+  description: String
+  id: ID!
+  isActive: Boolean
+  name: String
+}
+
+input UpdateProfileInput {
+  county: String
+  facilityName: String
+  fullName: String
+  numberOfLicensedBeds: Float
+  phoneNumber: String
+  serviceLines: [String!]
+  state: String
+}
+
+input UpdateRoleInput {
+  description: String
+  roleId: String!
+  roleName: String
+}
+
+input UpdateRolePermissionsInput {
+  modules: [ModuleInput!]!
+  roleId: String!
+}
+
+input UpdateScenarioInput {
+  deletedAt: DateTime
+  facilities: [String!]
+  id: ID!
+  isDeleted: Boolean
+  name: String
+  questionnaire: JSON
+  services: [String!]
+}
+
+input UpdateScenarioVersionWithVersioningInput {
+  questionnaire: JSON!
+  scenarioId: ID!
+}
+
+input UpdateServiceLineInput {
+  description: String
+  id: ID!
+  isActive: Boolean
+  name: String
+}
+
+type UpdateTemplateResponse {
+  message: String!
+  newVersionCreated: Boolean!
+  scenario: Scenario!
+}
+
+input UpdateUserInput {
+  fullName: String
+  password: String
+  phoneNumber: String
+  role: UserRole
+}
+
+type UserListResponse {
+  data: JSON
+  error: JSON
+  message: String!
+  status: String!
+  statusCode: Int
+}
+
+enum UserRole {
+  ADMIN
+  SUPER_ADMIN
+  USER
+}
+
+input UserStatusInput {
+  isActive: Boolean!
+  userId: String!
+}
+
+input VerifyOtpInput {
+  email: String!
+  otpCode: String!
+}
